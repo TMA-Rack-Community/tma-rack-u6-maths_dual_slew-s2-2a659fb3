@@ -1,0 +1,88 @@
+{
+    "schema": 1,
+    "id": "u6.maths_dual_slew",
+    "version": "1.0.0",
+    "name": "DUAL SLEW",
+    "description": "Dual-channel linear slew limiter and function generator with independent rise and fall controls, gate-driven envelopes, CV smoothing, and additive and subtractive signal mixing.",
+    "author": "Nick Monk",
+    "license": "MIT",
+    "ports": [
+        {
+            "id": "in1",
+            "name": "IN 1",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "in2",
+            "name": "IN 2",
+            "signal": "cv",
+            "direction": "in"
+        },
+        {
+            "id": "gate1",
+            "name": "GATE 1",
+            "signal": "gate",
+            "direction": "in"
+        },
+        {
+            "id": "gate2",
+            "name": "GATE 2",
+            "signal": "gate",
+            "direction": "in"
+        },
+        {
+            "id": "sum",
+            "name": "SUM",
+            "signal": "cv",
+            "direction": "out"
+        },
+        {
+            "id": "diff",
+            "name": "DIFF",
+            "signal": "cv",
+            "direction": "out"
+        }
+    ],
+    "knobs": [
+        {
+            "id": "rise1",
+            "name": "RISE 1",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        },
+        {
+            "id": "fall1",
+            "name": "FALL 1",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        },
+        {
+            "id": "rise2",
+            "name": "RISE 2",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        },
+        {
+            "id": "fall2",
+            "name": "FALL 2",
+            "min": 0,
+            "max": 5,
+            "default": 0.1,
+            "unit": "s"
+        }
+    ],
+    "state": {
+        "out1": 0,
+        "out2": 0,
+        "target1": 0,
+        "target2": 0
+    },
+    "git_url": ""
+}

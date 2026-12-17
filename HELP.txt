@@ -1,0 +1,25 @@
+DUAL SLEW
+
+Two independent linear slew/function channels with SUM and DIFF outputs.
+
+CONTROLS
+RISE 1 and RISE 2: upward slew times.
+FALL 1 and FALL 2: downward slew times.
+Range: 0 to 5 seconds per volt. At zero, a small internal floor prevents division by zero.
+
+INPUTS
+IN 1 / IN 2: CV or signal to track.
+GATE 1 / GATE 2: above 0.5, the corresponding channel targets +1. When the gate falls, the channel tracks its IN again (zero if unpatched).
+
+OUTPUTS
+SUM: channel 1 plus channel 2.
+DIFF: channel 1 minus channel 2.
+
+PATCH IDEAS
+Portamento: patch pitch CV to IN 1 and SUM to an oscillator pitch input. Adjust RISE 1 and FALL 1.
+Envelope: patch a MIDI-to-CV gate to GATE 1 and SUM to a VCA CV input. Leave IN 1 unpatched for release towards zero.
+Modulation shaping: patch a square-wave LFO to IN 1 and observe the smoothed waveform on a scope.
+Complex modulation: feed different modulation sources into IN 1 and IN 2, then use SUM or DIFF to combine them.
+
+TECHNICAL NOTES
+Linear slew means that a 2 V change takes twice as long as a 1 V change. State is independent for each module instance and is not saved in the DAW project. Mono CV/gate sockets. No cycling, separate channel outputs or end-of-rise/end-of-fall triggers.

@@ -1,0 +1,6 @@
+state.target1 = select(input.gate1 > 0.5, 1, input.in1)
+state.target2 = select(input.gate2 > 0.5, 1, input.in2)
+state.out1 = state.out1 + select(state.target1 > state.out1, min(state.target1 - state.out1, (1 / max(param.rise1, 0.0001)) / sample_rate), max(state.target1 - state.out1, -(1 / max(param.fall1, 0.0001)) / sample_rate))
+state.out2 = state.out2 + select(state.target2 > state.out2, min(state.target2 - state.out2, (1 / max(param.rise2, 0.0001)) / sample_rate), max(state.target2 - state.out2, -(1 / max(param.fall2, 0.0001)) / sample_rate))
+out.sum = state.out1 + state.out2
+out.diff = state.out1 - state.out2
